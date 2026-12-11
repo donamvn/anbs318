@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="description" content="Cẩm nang tra cứu nhanh Hướng dẫn ăn bổ sung cho trẻ em từ 6 đến 23 tháng tuổi (Quyết định 318/QĐ-BYT ngày 30/01/2026 của Bộ Y tế)." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Ăn Bổ Sung 6–23 Tháng | Bộ Y Tế (318/QĐ-BYT)</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header cố định tối ưu cho điện thoại -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">🥣</div>
+        <div class="brand-text">
+          <h1>Ăn Bổ Sung 6–23 Tháng</h1>
+          <p>Theo QĐ 318/QĐ-BYT • Bộ Y tế (30/01/2026)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thanh tìm kiếm tức thì (hỗ trợ gõ không dấu) -->
+    <div class="search-bar-wrap">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="globalSearch"
+          placeholder="Tra nhanh: mật ong, 9 tháng, lượng nước, dị ứng..."
+          autocomplete="off"
+          aria-label="Tìm kiếm thông tin ăn bổ sung"
+        />
+        <button type="button" id="clearSearchBtn" class="clear-btn hidden" aria-label="Xóa tìm kiếm">✕</button>
+      </div>
+      <div class="quick-tags" id="quickTags" aria-label="Từ khóa gợi ý">
+        <button type="button" class="tag-chip" data-query="mật ong">🚫 Mật ong</button>
+        <button type="button" class="tag-chip" data-query="dị ứng">⚠️ Dị ứng</button>
+        <button type="button" class="tag-chip" data-query="biếng ăn">🍽️ Biếng ăn</button>
+        <button type="button" class="tag-chip" data-query="bị bệnh">🤒 Khi trẻ ốm</button>
+        <button type="button" class="tag-chip" data-query="trữ đông">❄️ Trữ đông</button>
+        <button type="button" class="tag-chip" data-query="giá đỗ">🌱 Làm loãng bột</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Kết quả tìm kiếm tức thì -->
+  <section id="searchResultsPanel" class="search-results-panel hidden" aria-live="polite">
+    <div class="container">
+      <div class="search-results-header">
+        <span id="searchCountText">Kết quả tìm kiếm</span>
+        <button type="button" id="closeSearchPanel" class="link-btn">Đóng tìm kiếm</button>
+      </div>
+      <div id="searchResultsList" class="results-list"></div>
+    </div>
+  </section>
+
+  <!-- Nội dung chính theo Tab -->
+  <main class="app-main container" id="mainContent">
+    <!-- TAB 1: TRA CỨU THEO ĐỘ TUỔI -->
+    <section id="tab-age" class="tab-panel active" aria-labelledby="nav-age">
+      <div class="section-intro">
+        <h2>Chọn tháng tuổi của bé</h2>
+        <p>Định lượng thực phẩm sống, sạch cho <strong>mỗi bữa ăn</strong> (Bảng 8 - QĐ 318/QĐ-BYT)</p>
+      </div>
+
+      <div class="age-selector" id="ageSelector" role="tablist" aria-label="Chọn nhóm tháng tuổi"></div>
+
+      <div id="ageDetailContainer"></div>
+    </section>
+
+    <!-- TAB 2: CÔNG CỤ TÍNH & CHECKLIST -->
+    <section id="tab-tools" class="tab-panel" aria-labelledby="nav-tools">
+      <div class="section-intro">
+        <h2>Công cụ tính & Đánh giá nhanh</h2>
+        <p>Tương tác trực tiếp trên điện thoại cho cha mẹ và cán bộ y tế</p>
+      </div>
+
+      <!-- Công cụ 1: Đánh giá MDD & MAD -->
+      <article class="card tool-card">
+        <div class="card-header">
+          <span class="card-icon">🥗</span>
+          <div>
+            <h3>Kiểm tra Đa dạng bữa ăn (MDD & MAD)</h3>
+            <p class="muted">Đánh giá khẩu phần 24 giờ qua của bé đạt chuẩn WHO/Bộ Y tế chưa</p>
+          </div>
+        </div>
+
+        <div class="form-row two-col">
+          <label class="field">
+            <span>Nhóm tuổi</span>
+            <select id="madAgeSelect">
+              <option value="6-8">6 – 8 tháng</option>
+              <option value="9-23" selected>9 – 23 tháng</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Tình trạng bú mẹ</span>
+            <select id="madBreastfedSelect">
+              <option value="yes" selected>Đang bú sữa mẹ</option>
+              <option value="no">Không bú sữa mẹ</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row two-col">
+          <label class="field">
+            <span>Số bữa ăn đặc/mềm hôm qua</span>
+            <input type="number" id="madMealsInput" min="0" max="10" value="3" inputmode="numeric" />
+          </label>
+          <label class="field" id="nonBmMilkWrap">
+            <span>Số lần uống sữa ngoài</span>
+            <input type="number" id="madMilkFeedsInput" min="0" max="10" value="2" inputmode="numeric" />
+          </label>
+        </div>
+
+        <p class="field-label">Đánh dấu các nhóm thực phẩm bé đã ăn hôm qua:</p>
+        <div id="mddChecklist" class="checklist-grid"></div>
+
+        <div id="madResultBox" class="result-banner"></div>
+        <button type="button" id="resetMddBtn" class="btn-outline full-width">Làm mới bảng đánh giá</button>
+      </article>
+
+      <!-- Công cụ 2: Tính nhu cầu nước -->
+      <article class="card tool-card">
+        <div class="card-header">
+          <span class="card-icon">💧</span>
+          <div>
+            <h3>Tính nhu cầu nước theo cân nặng</h3>
+            <p class="muted">Mục 3.1.9 - Tính tổng dịch và lượng nước lọc uống thêm</p>
+          </div>
+        </div>
+
+        <div class="form-row two-col">
+          <label class="field">
+            <span>Cân nặng của bé (kg)</span>
+            <input type="number" id="waterWeightInput" min="4" max="20" step="0.5" value="8.5" inputmode="decimal" />
+          </label>
+          <label class="field">
+            <span>Nhóm tháng tuổi</span>
+            <select id="waterAgeSelect">
+              <option value="6-8">6 – 8 tháng</option>
+              <option value="9-11">9 – 11 tháng</option>
+              <option value="12-23" selected>12 – 23 tháng</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="waterResultBox" class="result-banner info"></div>
+        <p class="small-note">Lưu ý: Dùng nước đun sôi để nguội, chia ngụm nhỏ sau ăn. Tránh nước ngọt, trà, nước ép đóng hộp. Theo dõi đủ nước: tiểu ≥ 3–4 lần/ngày, nước tiểu nhạt màu.</p>
+      </article>
+
+      <!-- Công cụ 3: Dấu hiệu sẵn sàng ăn bổ sung -->
+      <article class="card tool-card">
+        <div class="card-header">
+          <span class="card-icon">✅</span>
+          <div>
+            <h3>Bé đã sẵn sàng ăn dặm chưa?</h3>
+            <p class="muted">Kiểm tra 6 dấu hiệu sẵn sàng về thể chất & thần kinh cơ</p>
+          </div>
+        </div>
+        <div id="readinessChecklist" class="simple-checklist"></div>
+        <div id="readinessResult" class="result-banner"></div>
+      </article>
+    </section>
+
+    <!-- TAB 3: CHẾ BIẾN & AN TOÀN THỰC PHẨM -->
+    <section id="tab-cook" class="tab-panel" aria-labelledby="nav-cook">
+      <div class="section-intro">
+        <h2>Cách chế biến & Bảo quản an toàn</h2>
+        <p>Giữ trọn vi chất dinh dưỡng và phòng ngừa tiêu chảy, hóc nghẹn</p>
+      </div>
+
+      <!-- Minh họa trực quan Hình 1: Độ đặc của bột -->
+      <article class="card highlight-card">
+        <h3>🥄 Kiểm tra độ đặc chuẩn của bột/cháo (Hình 1)</h3>
+        <p class="muted">Dạ dày trẻ rất nhỏ (~30 ml/kg cân nặng). Thức ăn cần đạt đậm độ 0,8–1 kcal/g.</p>
+        <div class="consistency-compare">
+          <div class="cons-box good">
+            <div class="cons-badge">✓ ĐÚNG CHUẨN</div>
+            <div class="cons-visual">🥣 🥄 <span class="cons-arrow">Giữ trên thìa</span></div>
+            <p>Khi nghiêng thìa, bột đặc mịn, <strong>nằm trên thìa</strong>, không chảy thành dòng. Giàu năng lượng.</p>
+          </div>
+          <div class="cons-box bad">
+            <div class="cons-badge">✕ SAI (QUÁ LOÃNG)</div>
+            <div class="cons-visual">🥣 💧 <span class="cons-arrow">Chảy thành dòng</span></div>
+            <p>Khi nghiêng thìa, bột <strong>chảy tuột thành dòng</strong>. Khiến trẻ no nước nhanh nhưng thiếu năng lượng & vi chất.</p>
+          </div>
+        </div>
+        <div class="tip-callout">
+          <strong>🌱 Mẹo làm loãng tự nhiên bằng giá đỗ:</strong> Giã nát thân trắng giá đỗ sống (lượng tương đương bột), vắt lấy nước cho vào nồi bột đặc đã chín rồi đun sôi lại. Men <em>amylase</em> tự nhiên giúp bột mềm dễ nuốt mà vẫn giữ nguyên đậm độ năng lượng!
+        </div>
+      </article>
+
+      <!-- 5 bước nấu bột/cháo -->
+      <article class="card">
+        <h3>👩‍🍳 Quy trình 5 bước nấu bột / cháo chuẩn</h3>
+        <div id="cookingStepsList" class="timeline-list"></div>
+      </article>
+
+      <!-- Thực phẩm CẦN TRÁNH -->
+      <article class="card danger-border">
+        <h3>🚫 Thực phẩm KHÔNG NÊN dùng cho trẻ</h3>
+        <div id="avoidFoodsList" class="stack-list"></div>
+      </article>
+
+      <!-- Thời hạn bảo quản & trữ đông -->
+      <article class="card">
+        <h3>❄️ Thời hạn bảo quản & Trữ đông thức ăn</h3>
+        <div id="storageRulesList" class="storage-grid"></div>
+      </article>
+
+      <!-- 5 nguyên tắc ATTP & Cách chọn thực phẩm tươi -->
+      <details class="accordion-card">
+        <summary>🛡️ 5 Nguyên tắc An toàn thực phẩm của Bộ Y tế</summary>
+        <div class="accordion-body" id="fiveKeysList"></div>
+      </details>
+
+      <details class="accordion-card">
+        <summary>🛒 Mẹo chọn thực phẩm tươi sống an toàn (Thịt, cá, trứng, đậu, rau)</summary>
+        <div class="accordion-body" id="freshSelectionList"></div>
+      </details>
+    </section>
+
+    <!-- TAB 4: XỬ TRÍ KHÓ KHĂN & SAI LẦM -->
+    <section id="tab-care" class="tab-panel" aria-labelledby="nav-care">
+      <div class="section-intro">
+        <h2>Xử trí Biếng ăn, Dị ứng & Khi trẻ ốm</h2>
+        <p>Hướng dẫn chăm sóc dinh dưỡng và tâm lý dựa trên đáp ứng của trẻ</p>
+      </div>
+
+      <!-- Cấp cứu & Dị ứng -->
+      <article class="card alert-card" id="allergyCard"></article>
+
+      <!-- Chăm sóc khi trẻ bị ốm -->
+      <article class="card" id="sickChildCard"></article>
+
+      <!-- Xử trí biếng ăn -->
+      <article class="card" id="pickyEatingCard"></article>
+
+      <!-- Cảnh báo tăng trưởng -->
+      <article class="card warning-border">
+        <h3>📉 Dấu hiệu cảnh báo tăng trưởng không đạt chuẩn</h3>
+        <ul id="growthRedFlagsList" class="check-bullet-list"></ul>
+      </article>
+
+      <!-- 10 sai lầm thường gặp -->
+      <article class="card">
+        <h3>⚠️ 10 Sai lầm thường gặp cần tránh</h3>
+        <div id="mistakesList" class="accordion-stack"></div>
+      </article>
+    </section>
+
+    <!-- TAB 5: CẨM NANG & BẢNG CHUẨN BỘ Y TẾ -->
+    <section id="tab-ref" class="tab-panel" aria-labelledby="nav-ref">
+      <div class="section-intro">
+        <h2>Cẩm nang & Bảng chuẩn QĐ 318/QĐ-BYT</h2>
+        <p>Tra cứu chuyên môn dành cho gia đình và cán bộ y tế cơ sở</p>
+      </div>
+
+      <!-- 9 Nguyên tắc -->
+      <article class="card">
+        <h3>📌 9 Nguyên tắc cốt lõi khi cho trẻ ăn bổ sung</h3>
+        <div id="principlesList" class="principles-grid"></div>
+      </article>
+
+      <!-- Bảng 1: Năng lượng -->
+      <details class="accordion-card" open>
+        <summary>📊 Bảng 1: Nhu cầu Năng lượng khuyến nghị (kcal/ngày)</summary>
+        <div class="accordion-body table-scroll" id="energyTableWrap"></div>
+      </details>
+
+      <!-- Bảng 2 & 3: Protein & Lipid -->
+      <details class="accordion-card">
+        <summary>🥩 Bảng 2 & 3: Nhu cầu Protein (13–20%) và Lipid (30–40%)</summary>
+        <div class="accordion-body table-scroll" id="macroTableWrap"></div>
+      </details>
+
+      <!-- Bảng 4: 12 Vi chất dinh dưỡng -->
+      <details class="accordion-card">
+        <summary>💊 Bảng 4: Nhu cầu 12 Vi chất dinh dưỡng (Trẻ trai & Trẻ gái)</summary>
+        <div class="accordion-body table-scroll" id="microTableWrap"></div>
+      </details>
+
+      <!-- Chỉ số cộng đồng cho CBYT -->
+      <details class="accordion-card">
+        <summary>🏥 8 Chỉ số đánh giá thực hành nuôi dưỡng cho Cán bộ y tế</summary>
+        <div class="accordion-body" id="whoIndicatorsWrap"></div>
+      </details>
+
+      <!-- Phụ lục 2: Từ điển khái niệm -->
+      <details class="accordion-card">
+        <summary>📖 Phụ lục 2: Giải thích thuật ngữ chuyên môn</summary>
+        <div class="accordion-body" id="glossaryWrap"></div>
+      </details>
+
+      <footer class="doc-footer">
+        <p><strong>Nguồn tài liệu chính thống:</strong> Tài liệu chuyên môn <em>“Hướng dẫn ăn bổ sung cho trẻ em từ 6 tháng tuổi đến 23 tháng tuổi”</em> ban hành kèm theo <strong>Quyết định số 318/QĐ-BYT ngày 30/01/2026</strong> của Bộ trưởng Bộ Y tế (Viện Dinh dưỡng biên soạn).</p>
+        <p class="muted">Trang web phục vụ tra cứu thông tin giáo dục sức khỏe nhanh trên thiết bị di động. Khi trẻ có dấu hiệu bệnh lý hoặc suy dinh dưỡng, hãy tham vấn bác sĩ/cán bộ y tế.</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Thanh điều hướng dưới cùng chuẩn ứng dụng di động -->
+  <nav class="bottom-nav" aria-label="Điều hướng chính">
+    <button type="button" class="nav-item active" id="nav-age" data-target="tab-age">
+      <span class="nav-icon" aria-hidden="true">👶</span>
+      <span class="nav-label">Theo Tuổi</span>
+    </button>
+    <button type="button" class="nav-item" id="nav-tools" data-target="tab-tools">
+      <span class="nav-icon" aria-hidden="true">🧮</span>
+      <span class="nav-label">Công Cụ</span>
+    </button>
+    <button type="button" class="nav-item" id="nav-cook" data-target="tab-cook">
+      <span class="nav-icon" aria-hidden="true">🍲</span>
+      <span class="nav-label">Chế Biến</span>
+    </button>
+    <button type="button" class="nav-item" id="nav-care" data-target="tab-care">
+      <span class="nav-icon" aria-hidden="true">🩺</span>
+      <span class="nav-label">Xử Trí</span>
+    </button>
+    <button type="button" class="nav-item" id="nav-ref" data-target="tab-ref">
+      <span class="nav-icon" aria-hidden="true">📚</span>
+      <span class="nav-label">Cẩm Nang</span>
+    </button>
+  </nav>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "Hướng dẫn Ăn bổ sung 6-23 tháng (Bộ Y tế)",
+  "short_name": "Ăn Bổ Sung BYT",
+  "description": "Tra cứu nhanh Hướng dẫn ăn bổ sung cho trẻ 6-23 tháng tuổi theo QĐ 318/QĐ-BYT (30/01/2026)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e"
+}
